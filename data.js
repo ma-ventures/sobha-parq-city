@@ -6,12 +6,12 @@ window.sobhaData = {
   projectName: "Sobha Hennur",
   reraNo: "",
 
-  pricingLeadText: "Official cost break-up for Sobha Hennur City starting from ₹17,399* per sq.ft all inclusive. All Inclusive Price includes Basic Price, PLC (if applicable), Car Park, Club Membership, Legal & Other Statutory Charges. Expressions of Interest (EOI) are currently being accepted starting with ₹2 Lakhs.",
+  pricingLeadText: "Official cost break-up for Sobha Parq City starting from ₹17,399* per sq.ft all inclusive. All Inclusive Price includes Basic Price, PLC (if applicable), Car Park, Club Membership, Legal & Other Statutory Charges. Expressions of Interest (EOI) are currently being accepted starting with ₹2 Lakhs.",
   floorplansLeadText: "Thoughtfully planned 1, 2, 3, and 4 BHK luxury residences ranging from 750 to 2,850 sq.ft across 3B+34 to 40 floor high-rise residential towers. Unlock each configuration below to view detailed layout plans and specifications.",
 
   tagline: "LIVE · BREATHE · BELONG",
   subTagline: "A Landmark Residential Community in North Bengaluru",
-  description: "Sobha Hennur City is designed as a self-sustained community, placed in the heart of nature's greenery. It offers a seamless blend of modern living, recreational spaces, and wellness amenities. The project features residential towers, expansive parks, and world-class facilities including a central plaza, sports zones, and a vibrant retail high street.",
+  description: "Sobha Parq City is designed as a self-sustained community, placed in the heart of nature's greenery. It offers a seamless blend of modern living, recreational spaces, and wellness amenities. The project features residential towers, expansive parks, and world-class facilities including a central plaza, sports zones, and a vibrant retail high street.",
 
   facts: [
     { value: "50+ Acres", label: "Forest-Inspired Living" },
@@ -30,7 +30,7 @@ window.sobhaData = {
     { value: "₹1.30 Cr*", label: "STARTING PRICE" }
   ],
   projectDetails: [
-    { label: "PROJECT", value: "Sobha Hennur City, Off Hennur Main Road / Bagalur Road, Chikkagubbi, Bangalore East, North Bengaluru" },
+    { label: "PROJECT", value: "Sobha Parq City, Off Hennur Main Road / Bagalur Road, Chikkagubbi, Bangalore East, North Bengaluru" },
     { label: "DEVELOPER", value: "SOBHA Limited" },
     { label: "CONFIGURATIONS", value: "1 BHK, 2 BHK, 2 BHK+HO, 3 BHK, 4 BHK" },
     { label: "LAND & SCALE", value: "49.92 Acres (50+ Acres) · 3B+34 to 40 Floors · 3,184 Residences" },
@@ -69,8 +69,8 @@ window.sobhaData = {
     { title: "Self-Sustained Mega Township", text: "50+ acres of integrated living, high-street retail, and recreational amenities." }
   ],
   overviewShowcase: [
-    { src: "assets/hero.webp", alt: "Sobha Hennur City 50+ acres forest-inspired mega township", caption: "50+ ACRES OF FOREST-INSPIRED LIVING" },
-    { src: "assets/residential-towers.webp", alt: "Sobha Hennur City high-rise residential towers", caption: "3B + 34 TO 40 FLOORS RESIDENTIAL TOWERS" },
+    { src: "assets/hero.webp", alt: "Sobha Parq City 50+ acres forest-inspired mega township", caption: "50+ ACRES OF FOREST-INSPIRED LIVING" },
+    { src: "assets/residential-towers.webp", alt: "Sobha Parq City high-rise residential towers", caption: "3B + 34 TO 40 FLOORS RESIDENTIAL TOWERS" },
     { src: "assets/clubhouse-concept.webp", alt: "150,000 sqft world-class clubhouse", caption: "150,000 SQFT WORLD-CLASS CLUBHOUSE" },
     { src: "assets/clubhouse-pool.webp", alt: "Resort-style swimming pool and wellness amenities", caption: "RESORT-STYLE CLUBHOUSE & POOL" },
     { src: "assets/landscaped-gardens.webp", alt: "Expansive green spaces and central plaza", caption: "EXPANSIVE GREEN SPACES & NATURE TRAILS" },
@@ -84,7 +84,7 @@ window.sobhaData = {
   ],
   prices: [
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "1 BHK (1B + 1T)",
       typologyDesc: "Thoughtfully Planned 1 Bed Residence",
       plot: "High-Rise Tower (3B+34-40)",
@@ -94,7 +94,7 @@ window.sobhaData = {
       subLabel: "ALL INCLUSIVE PRICE"
     },
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "2 BHK Luxe (2B + 2T)",
       typologyDesc: "2 Bed Luxe Residence",
       plot: "High-Rise Tower (3B+34-40)",
@@ -104,7 +104,7 @@ window.sobhaData = {
       subLabel: "ALL INCLUSIVE PRICE"
     },
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "2 BHK Grande (2B + 2T)",
       typologyDesc: "2 Bed Grande Residence",
       plot: "High-Rise Tower (3B+34-40)",
@@ -114,7 +114,7 @@ window.sobhaData = {
       subLabel: "ALL INCLUSIVE PRICE"
     },
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "2 BHK + HO (2B + 2T + HO)",
       typologyDesc: "2 Bed + Home Office / Study",
       plot: "High-Rise Tower (3B+34-40)",
@@ -124,7 +124,7 @@ window.sobhaData = {
       subLabel: "ALL INCLUSIVE PRICE"
     },
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "3 BHK Luxe (3B + 2T)",
       typologyDesc: "3 Bed + 2 Toilets Luxe Residence",
       plot: "High-Rise Tower (3B+34-40)",
@@ -134,7 +134,7 @@ window.sobhaData = {
       subLabel: "ALL INCLUSIVE PRICE"
     },
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "3 BHK Luxe (3B + 3T)",
       typologyDesc: "3 Bed + 3 Toilets Luxe Residence",
       plot: "High-Rise Tower (3B+34-40)",
@@ -144,7 +144,7 @@ window.sobhaData = {
       subLabel: "ALL INCLUSIVE PRICE"
     },
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "3 BHK Grande (3B + 3T)",
       typologyDesc: "3 Bed + 3 Toilets Grande Residence",
       plot: "High-Rise Tower (3B+34-40)",
@@ -154,7 +154,7 @@ window.sobhaData = {
       subLabel: "ALL INCLUSIVE PRICE"
     },
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "4 BHK Luxe (4B + 3T)",
       typologyDesc: "4 Bed + 3 Toilets Luxe Residence",
       plot: "High-Rise Tower (3B+34-40)",
@@ -164,7 +164,7 @@ window.sobhaData = {
       subLabel: "ALL INCLUSIVE PRICE"
     },
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "4 BHK Grande (4B + 4T)",
       typologyDesc: "4 Bed + 4 Toilets Grande Residence",
       plot: "High-Rise Tower (3B+34-40)",
@@ -174,7 +174,7 @@ window.sobhaData = {
       subLabel: "ALL INCLUSIVE PRICE"
     },
     {
-      brand: "SOBHA HENNUR CITY",
+      brand: "Sobha Parq City",
       configuration: "4 BHK Grande (4B + 4T + Powder)",
       typologyDesc: "4 Bed + 4 Toilets + Powder Room",
       plot: "High-Rise Tower (3B+34-40)",
@@ -324,7 +324,7 @@ window.sobhaData = {
       tabName: "4 BHK Grande (Powder)",
       name: "4 BHK Grande (4B + 4T + Powder)",
       headline: "4 BHK Grande — 2,850 sqft: flagship penthouse suite",
-      description: "The crown residence of Sobha Hennur City: 2,850 sqft of opulent space featuring 4 bedrooms, 4 bathrooms, plus a dedicated powder room.",
+      description: "The crown residence of Sobha Parq City: 2,850 sqft of opulent space featuring 4 bedrooms, 4 bathrooms, plus a dedicated powder room.",
       saleable: "2,850 sqft",
       carpet: "",
       price: "₹4,95,87,150",
@@ -342,7 +342,7 @@ window.sobhaData = {
       label: "750 to 1,370 sqft",
       description: "Thoughtfully planned 1 BHK (750 sqft · ₹1.30 Cr*), 2 BHK Luxe & Grande (1,075 - 1,225 sqft · ₹1.87 - 2.13 Cr*), and 2 BHK + HO (1,370 sqft · ₹2.38 Cr*) in a 50+ acre mega township.",
       image: "assets/living-room-city-view.webp",
-      imageAlt: "Sobha Hennur City luxury 1 & 2 BHK residences",
+      imageAlt: "Sobha Parq City luxury 1 & 2 BHK residences",
       size: "750 to 1,370 sqft",
       tag: "1 & 2 BHK"
     },
@@ -351,17 +351,17 @@ window.sobhaData = {
       label: "1,500 to 2,850 sqft",
       description: "Spacious 3 BHK Luxe & Grande (1,500 - 1,850 sqft · ₹2.61 - 3.22 Cr*) and 4 BHK Luxe & Grande (2,240 - 2,850 sqft · ₹3.90 - 4.96 Cr*).",
       image: "assets/bedroom-garden-view.webp",
-      imageAlt: "Sobha Hennur City luxury 3 and 4 BHK residences",
+      imageAlt: "Sobha Parq City luxury 3 and 4 BHK residences",
       size: "1,500 to 2,850 sqft",
       tag: "3 & 4 BHK"
     }
   ],
     amenitySlides: [
-    { src: "assets/clubhouse-concept.webp", title: "150,000 sqft World-Class Clubhouse", alt: "150,000 sqft World-Class Clubhouse at Sobha Hennur City" },
+    { src: "assets/clubhouse-concept.webp", title: "150,000 sqft World-Class Clubhouse", alt: "150,000 sqft World-Class Clubhouse at Sobha Parq City" },
     { src: "assets/clubhouse-pool.webp", title: "Resort-Style Swimming Pool & Deck", alt: "Clubhouse swimming pool and leisure amenities" },
     { src: "assets/landscaped-gardens.webp", title: "Expansive Green Spaces & Parks", alt: "Expansive green spaces and forest-inspired living" },
     { src: "assets/recreation-pavilion-concept.webp", title: "Sports Zones & Recreation Pavilion", alt: "Sports zones and recreational amenities" },
-    { src: "assets/temple-concept.webp", title: "Serene Community Spaces", alt: "Community spaces and temple pavilion at Sobha Hennur City" }
+    { src: "assets/temple-concept.webp", title: "Serene Community Spaces", alt: "Community spaces and temple pavilion at Sobha Parq City" }
   ],
   amenityGroups: [
     {
@@ -381,8 +381,8 @@ window.sobhaData = {
     }
   ],
   projectGallery: [
-    { src: "assets/residential-towers.webp", tag: "ELEVATION", credit: "ARCHITECTURAL VIEW", alt: "Sobha Hennur City residential towers" },
-    { src: "assets/residential-towers-evening.webp", tag: "ELEVATION", credit: "TWILIGHT VIEW", alt: "Sobha Hennur City high-rise towers in evening" },
+    { src: "assets/residential-towers.webp", tag: "ELEVATION", credit: "ARCHITECTURAL VIEW", alt: "Sobha Parq City residential towers" },
+    { src: "assets/residential-towers-evening.webp", tag: "ELEVATION", credit: "TWILIGHT VIEW", alt: "Sobha Parq City high-rise towers in evening" },
     { src: "assets/residential-towers-garden-view.webp", tag: "TOWNSHIP", credit: "TOWER & GARDEN VIEW", alt: "Residential towers overlooking lush green gardens" },
     { src: "assets/clubhouse-concept.webp", tag: "CLUBHOUSE", credit: "GRAND FACADE", alt: "150,000 sqft world-class grand clubhouse" },
     { src: "assets/clubhouse-pool.webp", tag: "POOL", credit: "RESORT LIVING", alt: "Resort-style clubhouse swimming pool and deck" },
@@ -510,7 +510,7 @@ window.sobhaData = {
   ],
   developer: {
     paragraphs: [
-      "Sobha Hennur City is <strong>SOBHA’s Long-Awaited Mega Township</strong> in North Bangalore — a 50+ acre forest-inspired development crafted for modern, sustainable living.",
+      "Sobha Parq City is <strong>SOBHA’s Long-Awaited Mega Township</strong> in North Bangalore — a 50+ acre forest-inspired development crafted for modern, sustainable living.",
       "Backed by SOBHA's benchmark track record, this landmark township offers 3,184 thoughtfully planned residences, a 150,000 sqft world-class clubhouse, vibrant retail high street, central plaza, and eco-friendly infrastructure in North Bengaluru."
     ],
     stats: [
