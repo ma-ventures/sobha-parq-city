@@ -459,22 +459,26 @@
       if (locationMapInitialized) return;
 
       if (!window.L) {
-        const leafletScript = document.querySelector('script[src*="leaflet"]');
-        if (leafletScript && !leafletScript.dataset.loaded && !leafletScript.dataset.failed) {
-          leafletScript.addEventListener("load", () => {
-            leafletScript.dataset.loaded = "true";
-            initializeLocationMap();
-          }, { once: true });
-          leafletScript.addEventListener("error", () => {
-            leafletScript.dataset.failed = "true";
-            locationMapInitialized = true;
-            locationMapElement.innerHTML = '<p class="location-map-error" role="alert">The interactive map could not be loaded. Please refresh the page to try again.</p>';
-          }, { once: true });
-          return;
-        }
-
-        locationMapInitialized = true;
-        locationMapElement.innerHTML = '<p class="location-map-error" role="alert">The interactive map could not be loaded. Please refresh the page to try again.</p>';
+        // Load Leaflet only when the map is about to be shown
+        if (locationMapElement.dataset.leafletLoading) return;
+        locationMapElement.dataset.leafletLoading = "true";
+        const leafletCss = document.createElement("link");
+        leafletCss.rel = "stylesheet";
+        leafletCss.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+        leafletCss.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+        leafletCss.crossOrigin = "";
+        document.head.appendChild(leafletCss);
+        const leafletScript = document.createElement("script");
+        leafletScript.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        leafletScript.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+        leafletScript.crossOrigin = "";
+        leafletScript.async = true;
+        leafletScript.addEventListener("load", initializeLocationMap, { once: true });
+        leafletScript.addEventListener("error", () => {
+          locationMapInitialized = true;
+          locationMapElement.innerHTML = '<p class="location-map-error" role="alert">The interactive map could not be loaded. Please refresh the page to try again.</p>';
+        }, { once: true });
+        document.head.appendChild(leafletScript);
         return;
       }
 
@@ -1957,6 +1961,16 @@
   // ==========================================================================
   // Direct In-Place Walkthrough Video Player
   // ==========================================================================
+  // Video posters load only when the video is about to be seen
+  document.querySelectorAll("video[data-poster]").forEach((video) => {
+    const setPoster = () => { if (!video.poster) video.poster = video.dataset.poster; };
+    if (!("IntersectionObserver" in window)) { setPoster(); return; }
+    const posterObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { posterObserver.disconnect(); setPoster(); }
+    }, { rootMargin: "400px" });
+    posterObserver.observe(video);
+  });
+
   const virtualTourVideo = document.querySelector("#virtual-tour-video");
   const tourFrame = document.querySelector("#tour-frame");
   const openTourBtn = document.querySelector("#open-tour");
@@ -2307,22 +2321,31 @@
 
   // Background Geolocation / IP Lookup (Non-blocking)
   let userGeoData = { ip: "", city: "", country: "", latitude: "", longitude: "" };
-  try {
-    fetch("https://ipwho.is/")
-      .then((r) => r.json())
-      .then((res) => {
-        if (res && res.success !== false) {
-          userGeoData = {
-            ip: res.ip || "",
-            city: res.city || "",
-            country: res.country || "",
-            latitude: res.latitude ? String(res.latitude) : "",
-            longitude: res.longitude ? String(res.longitude) : ""
-          };
-        }
-      })
-      .catch(() => {});
-  } catch (e) {}
+  // Delayed so it does not compete with page load: runs on first form focus or 4s after load
+  let geoLookupStarted = false;
+  const startGeoLookup = () => {
+    if (geoLookupStarted) return;
+    geoLookupStarted = true;
+    try {
+      fetch("https://ipwho.is/")
+        .then((r) => r.json())
+        .then((res) => {
+          if (res && res.success !== false) {
+            userGeoData = {
+              ip: res.ip || "",
+              city: res.city || "",
+              country: res.country || "",
+              latitude: res.latitude ? String(res.latitude) : "",
+              longitude: res.longitude ? String(res.longitude) : ""
+            };
+          }
+        })
+        .catch(() => {});
+    } catch (e) {}
+  };
+  document.addEventListener("focusin", (e) => { if (e.target.closest && e.target.closest("form")) startGeoLookup(); });
+  if (document.readyState === "complete") setTimeout(startGeoLookup, 4000);
+  else window.addEventListener("load", () => setTimeout(startGeoLookup, 4000), { once: true });
 
   function getUtmParams() {
     const params = new URLSearchParams(window.location.search);
