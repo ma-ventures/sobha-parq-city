@@ -80,7 +80,7 @@
   const data = window.sobhaData || window.florenneData;
   const salesWhatsappNumber = "917411662228";
   if (!data) {
-    console.error("Sobha Parq City page data could not be loaded.");
+    console.error("Parq City by Sobha page data could not be loaded.");
     return;
   }
 
@@ -198,7 +198,7 @@
     render("#price-rows", data.prices.map((price) => `
       <div class="pricing-table-row">
         <div class="col-cell col-config">
-          <span class="row-brand-eyebrow">${escapeHtml(price.brand || "Sobha Parq City")}</span>
+          <span class="row-brand-eyebrow">${escapeHtml(price.brand || "Parq City by Sobha")}</span>
           <strong class="row-config-title">${escapeHtml(price.configuration)}</strong>
           <span class="row-price-sub">${escapeHtml(price.subLabel || "PRICE")}</span>
         </div>
@@ -489,9 +489,9 @@
       }).addTo(map);
 
       window.L.marker(location, {
-        title: "Sobha Parq City",
-        alt: "Sobha Parq City, Hennur - Bagalur Road, North Bengaluru"
-      }).addTo(map).bindPopup("<strong>Sobha Parq City</strong><br>Hennur - Bagalur Road, Chikkagubbi, North Bengaluru").openPopup();
+        title: "Parq City by Sobha",
+        alt: "Parq City by Sobha, Hennur - Bagalur Road, North Bengaluru"
+      }).addTo(map).bindPopup("<strong>Parq City by Sobha</strong><br>Hennur - Bagalur Road, Chikkagubbi, North Bengaluru").openPopup();
     };
 
     if ("IntersectionObserver" in window) {
@@ -797,7 +797,7 @@
     }
   });
 
-  // Scroll to Top on Sobha Parq City Logo Click (without #top in URL)
+  // Scroll to Top on Parq City by Sobha Logo Click (without #top in URL)
   if (window.location.hash === "#top") {
     history.replaceState(null, document.title, window.location.pathname + window.location.search);
   }
@@ -870,19 +870,19 @@
     if (galleryModalImg) {
       galleryModalImg.classList.add("is-switching");
       galleryModalImg.src = item.src;
-      galleryModalImg.alt = item.alt || item.tag || "Sobha Parq City Gallery photograph";
+      galleryModalImg.alt = item.alt || item.tag || "Parq City by Sobha Gallery photograph";
       setTimeout(() => {
         galleryModalImg.classList.remove("is-switching");
       }, 150);
     }
     if (galleryModalTag) galleryModalTag.textContent = item.tag || "GALLERY";
-    if (galleryModalTitle) galleryModalTitle.textContent = "Sobha Parq City — Hennur, North Bengaluru";
+    if (galleryModalTitle) galleryModalTitle.textContent = "Parq City by Sobha — Hennur, North Bengaluru";
     if (galleryModalCaption) galleryModalCaption.textContent = item.alt || item.tag;
     if (galleryModalCredit) galleryModalCredit.textContent = item.credit || "ARTIST'S IMPRESSION";
     if (galleryModalCounter) galleryModalCounter.textContent = `${currentGalleryIndex + 1} / ${data.projectGallery.length}`;
     if (galleryModalWhatsapp) {
       const salesPhone = "917411662228";
-      const text = encodeURIComponent(`Hi Sobha Parq City team, I am viewing the "${item.tag}" photograph in your project gallery (${item.alt || item.tag}). Please share more details, pricing and high-res brochure.`);
+      const text = encodeURIComponent(`Hi Parq City by Sobha team, I am viewing the "${item.tag}" photograph in your project gallery (${item.alt || item.tag}). Please share more details, pricing and high-res brochure.`);
       galleryModalWhatsapp.href = `https://wa.me/${salesPhone}?text=${text}`;
     }
   }
@@ -1355,7 +1355,11 @@
     return !message;
   };
 
+  // Errors are shown only after the visitor tries to submit a form
+  const hasTriedSubmit = (el) => Boolean(el && el.closest("form")?.dataset.triedSubmit);
+
   const validateForm = (form) => {
+    form.dataset.triedSubmit = "1";
     let valid = true;
     let firstInvalid = null;
     form.querySelectorAll("input:not([type='hidden']), select, textarea").forEach((control) => {
@@ -1491,6 +1495,7 @@
 
         if (isFirstDigit && !rule.prefixRegex.test(e.key)) {
           e.preventDefault();
+          if (!hasTriedSubmit(input)) return;
           const error = getPhoneError(input);
           error.textContent = `${rule.name} mobile numbers must start with ${rule.startDesc}.`;
           error.hidden = false;
@@ -1522,6 +1527,7 @@
           const firstDigit = digits.charAt(0);
           if (!rule.prefixRegex.test(firstDigit)) {
             input.value = "";
+            if (!hasTriedSubmit(input)) return;
             error.textContent = `${rule.name} mobile numbers must start with ${rule.startDesc}.`;
             error.hidden = false;
             input.classList.add("is-invalid");
@@ -1548,12 +1554,6 @@
         }
       });
 
-      // Re-validate on blur when leaving the field
-      input.addEventListener("blur", () => {
-        if (input.value.trim() || input.required) {
-          validateControl(input);
-        }
-      });
     });
     form.querySelectorAll("input:not([type='hidden']), select, textarea").forEach((control) => {
       control.addEventListener("input", () => {
@@ -1562,13 +1562,9 @@
       control.addEventListener("change", () => {
         if (control.getAttribute("aria-invalid") === "true") validateControl(control);
       });
-      control.addEventListener("blur", () => {
-        if (control.value.trim() || control.required || control.getAttribute("aria-invalid") === "true") {
-          validateControl(control);
-        }
-      });
     });
     form.addEventListener("reset", () => {
+      delete form.dataset.triedSubmit;
       window.setTimeout(() => {
         form.querySelectorAll(".field-error").forEach((error) => {
           error.textContent = "";
@@ -1712,12 +1708,13 @@
         if (phone.value) {
           if (!rule.prefixRegex.test(digits.charAt(0))) {
             phone.value = "";
+            if (!hasTriedSubmit(phone)) return;
             const error = getPhoneError(phone);
             error.textContent = `${rule.name} mobile numbers must start with ${rule.startDesc}.`;
             error.hidden = false;
             phone.classList.add("is-invalid");
             phone.setAttribute("aria-invalid", "true");
-          } else {
+          } else if (hasTriedSubmit(phone)) {
             validateControl(phone);
           }
         }
@@ -1902,12 +1899,12 @@
         source = `Floor Plan - ${cfgTitle || "General"}`;
       } else if (btn.classList.contains("button-schedule-tour") || btn.closest(".virtual-tour-section")) {
         title = "Schedule a Virtual Tour";
-        subtitle = "Book a 1-on-1 live video walkthrough of Sobha Parq City with our Bengaluru sales desk.";
+        subtitle = "Book a 1-on-1 live video walkthrough of Parq City by Sobha with our Bengaluru sales desk.";
         submitText = "Schedule Virtual Tour";
         source = "Virtual Tour Booking";
       } else if (btn.classList.contains("spec-quote-btn")) {
         title = "Get The Complete Price List";
-        subtitle = "Current Sobha Parq City price breakdown starting from ₹1.30 Cr* on WhatsApp.";
+        subtitle = "Current Parq City by Sobha price breakdown starting from ₹1.30 Cr* on WhatsApp.";
         submitText = "Get Price List";
         source = "Specs Quote";
       } else if (btn.classList.contains("nav-cta")) {
@@ -1916,7 +1913,7 @@
         submitText = "Get Price List";
         source = "Navbar CTA";
       } else if (btn.classList.contains("mobile-bar-enquire") || btn.classList.contains("floating-enquire-tab")) {
-        title = "Enquire About Sobha Parq City";
+        title = "Enquire About Parq City by Sobha";
         subtitle = "Share your details to receive current pricing, unit plans, and launch allocation on WhatsApp.";
         submitText = "Enquire Now";
         source = "Fixed Action Bar";
@@ -1927,7 +1924,7 @@
         source = "Launch Details";
       } else {
         const text = btn.textContent.trim().replace(/[→↗]/g, '').trim();
-        title = text ? text : "Enquire About Sobha Parq City";
+        title = text ? text : "Enquire About Parq City by Sobha";
         subtitle = "Official project details, price sheet, and floor plans on WhatsApp within minutes.";
         submitText = text ? text : "Submit Request";
         source = text || "General Button Click";
@@ -2192,7 +2189,7 @@
     if (typeof closeFallbackModal === "function") closeFallbackModal();
 
     const displayName = payload.name && payload.name.trim() ? payload.name.trim() : "";
-    const projectDisplayName = payload.projectId || payload.project || "Sobha Parq City";
+    const projectDisplayName = payload.projectId || payload.project || "Parq City by Sobha";
     if (successNameEl) successNameEl.textContent = displayName ? `Thank you, ${displayName}.` : "Thank you.";
     if (successProjectEl) successProjectEl.textContent = projectDisplayName;
     if (successBhkEl) successBhkEl.textContent = payload.bhk || "2 BHK Luxe";
@@ -2224,7 +2221,7 @@
     if (typeof closeSuccessModal === "function") closeSuccessModal();
 
     const displayName = payload && payload.name && payload.name.trim() ? payload.name.trim() : "";
-    const projectDisplayName = (payload && (payload.projectId || payload.project)) || "Sobha Parq City";
+    const projectDisplayName = (payload && (payload.projectId || payload.project)) || "Parq City by Sobha";
     const phoneVal = (payload && payload.phone) || "";
     const bhkVal = (payload && payload.bhk) || "";
 
@@ -2287,7 +2284,7 @@
       phone: leadData.phone || leadData.contact || "+91 74116 62228",
       bhk: leadData.bhkPreference || leadData.bhk || "2 BHK Luxe",
       email: leadData.email || "",
-      projectId: leadData.project || leadData.projectId || "Sobha Parq City"
+      projectId: leadData.project || leadData.projectId || "Parq City by Sobha"
     };
 
     if (status === "failure" || status === "error" || status === "fallback") {
@@ -2397,7 +2394,7 @@
         os: payload.os || "",
         latitude: payload.latitude || "",
         longitude: payload.longitude || "",
-        project: payload.project || "Sobha Parq City"
+        project: payload.project || "Parq City by Sobha"
       };
 
       try {
@@ -2475,7 +2472,7 @@
       const email = form.elements.email ? form.elements.email.value.trim() : "";
 
       const utms = getUtmParams();
-      const projectName = (data && (data.projectName || data.project)) || "Sobha Parq City";
+      const projectName = (data && (data.projectName || data.project)) || "Parq City by Sobha";
 
       const payload = {
         name: name,
@@ -2507,14 +2504,14 @@
         // Send payload without showing popup; open WhatsApp directly
         submitLeadCapture(payload, false);
         const msg = encodeURIComponent(
-          `Hi, I am interested in Sobha Parq City and would like to receive the official cost sheet and floor plans. My mobile number is ${fullPhone}.`
+          `Hi, I am interested in Parq City by Sobha and would like to receive the official cost sheet and floor plans. My mobile number is ${fullPhone}.`
         );
         window.open(`https://wa.me/${salesWhatsappNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
       } else if (isVideo) {
         // Send payload without showing popup; open WhatsApp directly
         submitLeadCapture(payload, false);
         const msg = encodeURIComponent(
-          `Hi, I was watching the Sobha Parq City walkthrough video. My phone number is ${fullPhone}. Please share the official cost sheet & unit layouts.`
+          `Hi, I was watching the Parq City by Sobha walkthrough video. My phone number is ${fullPhone}. Please share the official cost sheet & unit layouts.`
         );
         window.open(`https://wa.me/${salesWhatsappNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
       } else {
@@ -2608,7 +2605,7 @@
     let hasOpenedInitially = false;
     let recurringTimer = null;
     let initialFallbackTimer = null;
-    const RECURRING_INTERVAL_MS = 10000; // Re-prompt every 10 seconds
+    const RECURRING_INTERVAL_MS = 15000; // Re-prompt 15 seconds after the visitor closes it
 
     function hasUserSubmitted() {
       if (window.__SOBHA_POPUP_STOPPED__ === true) return true;
@@ -2698,7 +2695,7 @@
       waModal.classList.remove("is-active");
       document.body.classList.remove("modal-open");
       if (hasUserSubmitted()) return;
-      // Reschedule recurring popup after 10 seconds
+      // Reschedule recurring popup after 15 seconds
       scheduleNextPopup(RECURRING_INTERVAL_MS);
     }
 
@@ -2775,7 +2772,7 @@
 
       // Open WhatsApp chat directly in a NEW tab
       const waMsg = encodeURIComponent(
-        `Hi, I am interested in Sobha Parq City. Please share the official launch price list, floor plans and brochure on WhatsApp. (Phone: ${fullPhone})`
+        `Hi, I am interested in Parq City by Sobha. Please share the official launch price list, floor plans and brochure on WhatsApp. (Phone: ${fullPhone})`
       );
       const waUrl = `https://wa.me/917411662228?text=${waMsg}`;
 
@@ -2809,14 +2806,14 @@
           name: "WhatsApp Enquiry",
           email: "",
           sourceContext: "WhatsApp Recurring Popup",
-          project: "Sobha Parq City"
+          project: "Parq City by Sobha"
         }, false);
       }
 
       // Show toast confirmation in current tab on the landing page
       const toast = document.querySelector("#site-toast");
       if (toast) {
-        toast.textContent = "Connecting to Sobha Parq City WhatsApp Sales Desk in new tab...";
+        toast.textContent = "Connecting to Parq City by Sobha WhatsApp Sales Desk in new tab...";
         toast.classList.add("is-visible");
         setTimeout(() => toast.classList.remove("is-visible"), 4000);
       }

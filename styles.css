@@ -5761,7 +5761,7 @@ figcaption#gallery-caption {
   }
 }
 .nav-cta { border-radius: 9999px !important; min-height: 0 !important; box-sizing: border-box !important; }
-.floating-whatsapp { position: fixed; bottom: 24px; left: 24px; z-index: 100; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45); transition: transform 0.2s ease, box-shadow 0.2s ease; text-decoration: none; }
+.floating-whatsapp { position: fixed; bottom: 24px; right: 24px; z-index: 100; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45); transition: transform 0.2s ease, box-shadow 0.2s ease; text-decoration: none; }
 .floating-whatsapp:hover { transform: scale(1.08); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.55); }
 .floating-enquire-tab {
   position: fixed;
@@ -8291,4 +8291,45 @@ figcaption#gallery-caption {
     font-size: 12px !important;
     min-height: 32px !important;
   }
+}
+
+/* SEO guide section: Sobha Hennur new launch */
+.seo-guide-section {
+  padding-block: 64px;
+  background: #ffffff;
+}
+.seo-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.seo-guide-item {
+  padding: 22px 24px;
+  border: 1px solid #ece4d6;
+  border-radius: 14px;
+  background: #FAF8F5;
+}
+.seo-guide-item h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: #081f18;
+  margin: 0 0 8px;
+}
+.seo-guide-item p {
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+.seo-guide-item a {
+  color: #785317;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 768px) {
+  .seo-guide-section { padding-block: 48px; }
+  .seo-guide-grid { grid-template-columns: 1fr; gap: 14px; }
+  .seo-guide-item { padding: 18px; }
 }
