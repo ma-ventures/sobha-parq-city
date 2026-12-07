@@ -3,11 +3,10 @@ window.sobhaData = {
   // Lead Capture API Endpoint & Project Configuration
   // ==========================================================================
   leadApiUrl: "https://leadapi.homebble.in/formdataRoute/getFormdata",
-  projectName: "Sobha Hennur",
+  projectName: "Sobha Parq City",
   reraNo: "",
 
-  pricingLeadText: "Official cost break-up for Parq City by Sobha starting from ₹17,399* per sq.ft all inclusive. All Inclusive Price includes Basic Price, PLC (if applicable), Car Park, Club Membership, Legal & Other Statutory Charges. Expressions of Interest (EOI) are currently being accepted starting with ₹2 Lakhs.",
-  floorplansLeadText: "Thoughtfully planned 1, 2, 3, and 4 BHK luxury residences ranging from 750 to 2,850 sq.ft across 3B+34 to 40 floor high-rise residential towers. Unlock each configuration below to view detailed layout plans and specifications.",
+  floorplansLeadText: "Thoughtfully planned 1, 2, 3, and 4 BHK luxury residences at Sobha Hennur, ranging from 750 to 2,850 sq.ft across 3B+34 to 40-floor high-rise residential towers in Bangalore. Explore each configuration below to view detailed layout plans and specifications.",
 
   tagline: "LIVE · BREATHE · BELONG",
   subTagline: "A Landmark Residential Community in North Bengaluru",
@@ -510,7 +509,7 @@ window.sobhaData = {
   ],
   developer: {
     paragraphs: [
-      "Parq City by Sobha is <strong>SOBHA’s Long-Awaited Mega Township</strong> in North Bangalore — a 50+ acre forest-inspired development crafted for modern, sustainable living.",
+      "Parq City by Sobha is <strong>SOBHA’s Long-Awaited Mega Township</strong> upcoming projects in North Bangalore — a 50+ acre forest-inspired development crafted for modern, sustainable living.",
       "Backed by SOBHA's benchmark track record, this landmark township offers 3,184 thoughtfully planned residences, a 150,000 sqft world-class clubhouse, vibrant retail high street, central plaza, and eco-friendly infrastructure in North Bengaluru."
     ],
     stats: [
