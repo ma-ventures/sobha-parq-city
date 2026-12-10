@@ -37,7 +37,7 @@ window.sobhaData = {
     { label: "STATUS", value: "Launching Soon · EOI Open (₹2 Lakhs)" },
     {
       label: "K-RERA NO.",
-      value: "Pre-Launch / Pending",
+      value: "PRM/KA/RERA/1251/446/PR/091226/009162",
       isRera: true
     }
   ],
