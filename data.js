@@ -4,7 +4,7 @@ window.sobhaData = {
   // ==========================================================================
   leadApiUrl: "https://leadapi.homebble.in/formdataRoute/getFormdata",
   projectName: "Sobha Parq City",
-  reraNo: "",
+  reraNo: "PRM/KA/RERA/1251/446/PR/091226/009162",
 
   floorplansLeadText: "Thoughtfully planned 1, 2, 3, and 4 BHK luxury residences at Sobha Hennur, ranging from 750 to 2,850 sq.ft across 3B+34 to 40-floor high-rise residential towers in Bangalore. Explore each configuration below to view detailed layout plans and specifications.",
 
