@@ -1,6 +1,18 @@
 (() => {
   "use strict";
 
+  // Google Ads conversion: report every click on a tel: link (Phone click action)
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest && event.target.closest('a[href^="tel:"]');
+    if (!link || typeof window.gtag !== "function") return;
+    window.gtag("event", "conversion", {
+      send_to: "AW-784160287/RnyMCLWjoNccEJ-s9fUC",
+      value: 1.0,
+      currency: "INR",
+      transport_type: "beacon"
+    });
+  });
+
   // Scroll to hash target element accounting for fixed capsule header
   const scrollToHashTarget = (smooth = false) => {
     const rawHash = window.location.hash;
