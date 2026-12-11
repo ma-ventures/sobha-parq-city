@@ -8450,3 +8450,51 @@ figcaption#gallery-caption {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+/* ==========================================================================
+   Popular Searches: keyword chips (above FAQ)
+   ========================================================================== */
+.keywords-section {
+  padding-block: 72px 8px;
+  background: #ffffff;
+}
+.keywords-header { margin-bottom: 26px; }
+.keywords-heading-title { margin: 12px 0 0; }
+.keyword-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.keyword-chips li {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: #f5efe6;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  color: #0d2a20;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.keyword-chips li::before {
+  content: "#";
+  margin-right: 6px;
+  color: #c5a059;
+  font-weight: 700;
+}
+.keyword-chips li:hover {
+  background: #0d2a20;
+  border-color: #0d2a20;
+  color: #fff;
+}
+@media (max-width: 768px) {
+  .keywords-section { padding-block: 48px 4px; }
+  .keyword-chips { gap: 8px; }
+  .keyword-chips li { padding: 7px 13px; font-size: 12.5px; }
+}
