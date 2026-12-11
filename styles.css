@@ -526,6 +526,24 @@ section[id],
   -webkit-backdrop-filter: blur(8px);
   animation: blinkText 3s ease-in-out infinite;
 }
+/* Desktop: hero fits one screen, content sits close to the navbar,
+   RERA banner stays at the bottom of the first screen (no scrolling needed) */
+@media (min-width: 881px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 100px;
+  }
+  .hero-content {
+    margin-top: 0 !important;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .rera-banner {
+    margin: 14px auto 22px;
+  }
+  .rera-banner-text { white-space: nowrap; }
+}
 .rera-banner-dot {
   flex: none;
   width: 12px;
@@ -537,7 +555,7 @@ section[id],
 }
 .rera-banner-text {
   font-family: var(--sans);
-  font-size: 24px;
+  font-size: clamp(16px, 1.6vw, 24px);
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 1.3;
