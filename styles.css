@@ -564,6 +564,45 @@ section[id],
   .rera-banner-dot { width: 9px; height: 9px; }
 }
 
+/* Hero form: Call / WhatsApp quick actions */
+.hero-form-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+.hero-form-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.hero-form-contact-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); }
+.hero-form-call {
+  color: #0d2a20;
+  background: #fff;
+  border: 1.5px solid #0d2a20;
+}
+.hero-form-call:hover { background: #0d2a20; color: #fff; }
+.hero-form-whatsapp {
+  color: #fff;
+  background: #25d366;
+  border: 1.5px solid #25d366;
+}
+.hero-form-whatsapp:hover { background: #1ebe5a; border-color: #1ebe5a; }
+@media (max-width: 380px) {
+  .hero-form-contact-btn { font-size: 12.5px; gap: 6px; padding: 10px 8px; }
+}
+
 /* Highlighted Feature Boxes */
 .hero-feature-cards {
   display: flex;
