@@ -13,6 +13,18 @@
     });
   });
 
+  // Google Analytics 4 events: phone taps and WhatsApp clicks
+  document.addEventListener("click", (event) => {
+    if (typeof window.gtag !== "function" || !event.target.closest) return;
+    const link = event.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    if (!link) return;
+    const isPhone = link.getAttribute("href").startsWith("tel:");
+    window.gtag("event", isPhone ? "phone_click" : "whatsapp_click", {
+      link_location: link.className || link.closest("section")?.id || "page",
+      transport_type: "beacon"
+    });
+  });
+
   // Scroll to hash target element accounting for fixed capsule header
   const scrollToHashTarget = (smooth = false) => {
     const rawHash = window.location.hash;
@@ -1607,6 +1619,14 @@
     if (!validateForm(form)) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      return;
+    }
+    // Google Analytics 4: count valid enquiry submissions as leads
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", {
+        form_id: form.id || form.dataset.enquiryForm || "enquiry_form",
+        transport_type: "beacon"
+      });
     }
   }, true);
 
